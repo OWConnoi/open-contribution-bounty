@@ -1,0 +1,18 @@
+{
+  "name": "open-hack-light-client",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "vite build",
+    "check": "node --check src/light-client.js && node --check src/main.js && node --check src/raw-smoldot-json-rpc.js"
+  },
+  "dependencies": {
+    "@substrate/connect": "^2.1.8",
+    "smoldot": "^2.0.34"
+  },
+  "devDependencies": {
+    "vite": "^7.2.7"
+  }
+}

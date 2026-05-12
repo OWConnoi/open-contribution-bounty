@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Open Hack Light Client</title>
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="hero">
+        <p class="eyebrow">OpenGuild Workshop</p>
+        <h1>Light Client JSON-RPC Lab</h1>
+        <p>
+          Connect to Westend through a browser light client, call JSON-RPC
+          methods, and watch finalized heads without using a centralized RPC
+          endpoint.
+        </p>
+      </section>
+
+      <section class="panel">
+        <div class="toolbar">
+          <button id="connect" type="button">Connect light client</button>
+          <button id="disconnect" type="button" disabled>Disconnect</button>
+          <span id="status" class="status">Idle</span>
+        </div>
+
+        <div class="grid">
+          <article>
+            <h2>Requests</h2>
+            <div class="button-row">
+              <button data-rpc="system_chain" type="button" disabled>system_chain</button>
+              <button data-rpc="system_health" type="button" disabled>system_health</button>
+              <button data-rpc="chain_getHeader" type="button" disabled>chain_getHeader</button>
+            </div>
+            <form id="custom-rpc">
+              <label for="method">Custom method</label>
+              <div class="inline">
+                <input id="method" value="system_name" />
+                <button type="submit" disabled>Send</button>
+              </div>
+            </form>
+          </article>
+
+          <article>
+            <h2>Finalized Heads</h2>
+            <button id="subscribe" type="button" disabled>Subscribe</button>
+            <ol id="heads" class="heads"></ol>
+          </article>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>JSON-RPC Log</h2>
+        <pre id="log" class="log">No responses yet.</pre>
+      </section>
+    </main>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
